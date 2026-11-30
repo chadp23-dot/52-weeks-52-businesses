@@ -532,5 +532,19 @@
   });
 })();
 </script>
+<style>
+  #toTop{position:fixed;right:18px;bottom:18px;z-index:9999;display:none;align-items:center;gap:6px;background:#0020eb;color:#fff;border:0;border-radius:999px;padding:12px 16px;font:700 15px/1 Barlow,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+  #toTop.show{display:inline-flex}
+  #toTop span{font-size:18px;line-height:1}
+</style>
+<button id="toTop" type="button" aria-label="Back to top"><span>&uarr;</span>Top</button>
+<script>
+(function(){
+  var btn=document.getElementById('toTop');
+  function onScroll(){ if(window.scrollY>400){btn.classList.add('show')}else{btn.classList.remove('show')} }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  btn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}) });
+})();
+</script>
 </body>
 </html>
