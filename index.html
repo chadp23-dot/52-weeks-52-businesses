@@ -321,74 +321,11 @@
   <div class="wrap">
     <p class="kicker">Apply Here</p>
     <h2 class="title">Tell me about your business</h2>
-    <p class="sub">Fill this out and hit the button. It will put your application together for you to copy and send to Chad, or keep ready to paste into a message. If you are picked, your site is built for free in one day.</p>
+    <p class="sub">Tap the button below to open the application. Your answers go straight to Chad, and applications are looked at for the Friday noon Eastern selection. If you are picked, your site is built for free in one day.</p>
 
-    <form id="appForm" novalidate>
-      <p class="err" id="formErr">Please fill in your name, business name, city and state, email, and what you do, and confirm the three boxes at the bottom.</p>
-      <div class="row2">
-        <div class="field">
-          <label for="fName">Your name</label>
-          <input type="text" id="fName" autocomplete="name" placeholder="First and last name" />
-        </div>
-        <div class="field">
-          <label for="fBiz">Business name</label>
-          <input type="text" id="fBiz" autocomplete="organization" placeholder="Your business name" />
-        </div>
-      </div>
-      <div class="row2">
-        <div class="field">
-          <label for="fCity">City and state</label>
-          <input type="text" id="fCity" placeholder="City, ST" />
-        </div>
-        <div class="field">
-          <label for="fEmail">Email</label>
-          <input type="email" id="fEmail" autocomplete="email" placeholder="you@email.com" />
-        </div>
-      </div>
-      <div class="field">
-        <label for="fWhat">What does your business do?</label>
-        <textarea id="fWhat" placeholder="What you sell or do, who it is for, and anything you want customers to know."></textarea>
-      </div>
-      <div class="field">
-        <label>Do you already have a website?</label>
-        <div class="radio-row" role="radiogroup" aria-label="Do you already have a website">
-          <label class="radio-pill"><input type="radio" name="hasSite" value="No website yet" checked /><span>No website yet</span></label>
-          <label class="radio-pill"><input type="radio" name="hasSite" value="Only a social media page" /><span>Only social media</span></label>
-          <label class="radio-pill"><input type="radio" name="hasSite" value="Yes, I have a website" /><span>Yes, I have one</span></label>
-        </div>
-      </div>
-      <div class="row2">
-        <div class="field">
-          <label for="fSocial">Social link <span class="opt">(optional)</span></label>
-          <input type="url" id="fSocial" placeholder="Instagram or Facebook link" />
-        </div>
-        <div class="field">
-          <label for="fSource">How did you hear about this?</label>
-          <select id="fSource">
-            <option value="Instagram">Instagram</option>
-            <option value="Facebook">Facebook</option>
-            <option value="A friend sent it to me">A friend sent it to me</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-      </div>
-      <div class="field" style="margin-bottom:6px">
-        <label class="checkline"><input type="checkbox" id="cAge" /> <span>I am 18 or older and I run this business.</span></label>
-        <label class="checkline"><input type="checkbox" id="cUS" /> <span>My business is in the U.S. and it is operating now.</span></label>
-        <label class="checkline"><input type="checkbox" id="cNoSite" /> <span>I do not have an independent website for this business.</span></label>
-        <label class="checkline"><input type="checkbox" id="cFeature" /> <span><span class="opt" style="color:#a9a69c">(Optional)</span> If my business is picked, Five Second Hook can feature my business and my finished site.</span></label>
-        <label class="checkline"><input type="checkbox" id="cFollow" /> <span><span class="opt" style="color:#a9a69c">(Optional)</span> If my business is not picked, Chad can send me the details on a paid build.</span></label>
-      </div>
-      <button type="submit" class="btn btn-gold">Prepare My Application</button>
-      <p class="form-fine">Prefer to talk first? Call Chad at <a href="tel:+12012821356" style="color:#f5b301;font-weight:700">201 282 1356</a>.</p>
-    </form>
-
-    <div class="result" id="result" aria-live="polite">
-      <h3>Thank you for applying.</h3>
-      <p style="margin:0;color:#c9c9c9">Copy it below and send it to Chad in a DM or email, or keep it ready to paste wherever he sends you next. Applications are looked at for the Friday noon Eastern selection.</p>
-      <pre id="resultText"></pre>
-      <button type="button" class="btn btn-gold" id="copyBtn">Copy My Application</button>
-      <span id="copyMsg" style="margin-left:10px;font-weight:600;color:#f5b301"></span>
+    <div style="text-align:center;margin-top:36px">
+      <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSfm3_G4Y3u4eoER0A4uc4Zl260bAqxGQLtnInKI5eKP1hFo-w/viewform" target="_blank" rel="noopener" style="font-size:21px;padding:16px 40px">Apply for a Free Website</a>
+      <p class="form-fine" style="margin-top:20px">Prefer to talk first? Call Chad at <a href="tel:+12012821356" style="color:#f5b301;font-weight:700">201 282 1356</a>.</p>
     </div>
   </div>
 </section>
@@ -447,15 +384,6 @@
   }
   board.innerHTML = html;
 
-  // Preselect source from utm_source when present
-  try {
-    var params = new URLSearchParams(window.location.search);
-    var src = (params.get('utm_source') || '').toLowerCase();
-    var sel = document.getElementById('fSource');
-    if (src.indexOf('instagram') > -1) sel.value = 'Instagram';
-    else if (src.indexOf('facebook') > -1) sel.value = 'Facebook';
-  } catch (e) {}
-
   // Countdown to next Friday 12:00 PM America/New_York
   function nextFridayNoonET() {
     var now = new Date();
@@ -494,67 +422,6 @@
   }
   tick();
   setInterval(tick, 1000);
-
-  // Form
-  var form = document.getElementById('appForm');
-  var err = document.getElementById('formErr');
-  var result = document.getElementById('result');
-  var resultText = document.getElementById('resultText');
-  form.addEventListener('submit', function(ev) {
-    ev.preventDefault();
-    var name = document.getElementById('fName').value.trim();
-    var biz = document.getElementById('fBiz').value.trim();
-    var city = document.getElementById('fCity').value.trim();
-    var email = document.getElementById('fEmail').value.trim();
-    var what = document.getElementById('fWhat').value.trim();
-    var social = document.getElementById('fSocial').value.trim();
-    var source = document.getElementById('fSource').value;
-    var hasSite = (form.querySelector('input[name="hasSite"]:checked') || {}).value || '';
-    var ok = name && biz && city && email && what &&
-      document.getElementById('cAge').checked &&
-      document.getElementById('cUS').checked &&
-      document.getElementById('cNoSite').checked &&
-      /.+@.+\..+/.test(email);
-    if (!ok) {
-      err.classList.add('show');
-      err.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      result.classList.remove('show');
-      return;
-    }
-    err.classList.remove('show');
-    var lines = [
-      '52 WEEKS. 52 BUSINESSES. APPLICATION',
-      '',
-      'Name: ' + name,
-      'Business: ' + biz,
-      'City and state: ' + city,
-      'Email: ' + email,
-      'What we do: ' + what,
-      'Website now: ' + hasSite,
-      social ? 'Social link: ' + social : 'Social link: (none given)',
-      'Heard about it from: ' + source,
-      'Okay to feature my business if picked: ' + (document.getElementById('cFeature').checked ? 'Yes' : 'No'),
-      'Okay to send paid build details if not picked: ' + (document.getElementById('cFollow').checked ? 'Yes' : 'No')
-    ];
-    resultText.textContent = lines.join('\n');
-    result.classList.add('show');
-    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-
-  document.getElementById('copyBtn').addEventListener('click', function() {
-    var msg = document.getElementById('copyMsg');
-    var text = resultText.textContent;
-    function done() { msg.textContent = 'Copied. Send it to Chad to finish applying.'; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-    } else fallback();
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = 'Select the text above and copy it.'; }
-      document.body.removeChild(ta);
-    }
-  });
 })();
 </script>
 </body>
