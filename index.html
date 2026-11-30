@@ -321,12 +321,62 @@
   <div class="wrap">
     <p class="kicker">Apply Here</p>
     <h2 class="title">Tell me about your business</h2>
-    <p class="sub">Tap the button below to open the application. Your answers go straight to Chad, and applications are looked at for the Friday noon Eastern selection. If you are picked, your site is built for free in one day.</p>
+    <p class="sub">Fill out the application right here on this page. When you push submit, your application is emailed straight to Chad, and applications are looked at for the Friday noon Eastern selection. If you are picked, your site is built for free in one day.</p>
 
-    <div style="text-align:center;margin-top:36px">
-      <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSfm3_G4Y3u4eoER0A4uc4Zl260bAqxGQLtnInKI5eKP1hFo-w/viewform" target="_blank" rel="noopener" style="font-size:21px;padding:16px 40px">Apply for a Free Website</a>
-      <p class="form-fine" style="margin-top:20px">Prefer to talk first? Call Chad at <a href="tel:+12012821356" style="color:#f5b301;font-weight:700">201 282 1356</a>.</p>
+    <form id="applyForm" action="https://formsubmit.co/chadp23@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New 52 Weeks. 52 Businesses. Application" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <div class="field">
+        <label for="fName">Your name</label>
+        <input type="text" id="fName" name="Name" autocomplete="name" required />
+      </div>
+
+      <div class="field">
+        <label for="fBusiness">Business name</label>
+        <input type="text" id="fBusiness" name="Business Name" autocomplete="organization" required />
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="fCity">City</label>
+          <input type="text" id="fCity" name="City" autocomplete="address-level2" required />
+        </div>
+        <div class="field">
+          <label for="fState">State</label>
+          <input type="text" id="fState" name="State" autocomplete="address-level1" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fEmail">Email</label>
+        <input type="email" id="fEmail" name="Email" autocomplete="email" required />
+      </div>
+
+      <div class="field">
+        <label for="fDoes">What does your business do?</label>
+        <textarea id="fDoes" name="What the Business Does" required></textarea>
+      </div>
+
+      <div class="field" style="margin-bottom:8px">
+        <label class="checkline"><input type="checkbox" id="cAge" required /><span>I am 18 or older.</span></label>
+        <label class="checkline"><input type="checkbox" id="cBiz" required /><span>I run a small business in the U.S. that is up and running now.</span></label>
+        <label class="checkline"><input type="checkbox" id="cNoSite" required /><span>I do not have a website of my own yet.</span></label>
+      </div>
+
+      <p class="err" id="formErr">Something went wrong sending your application. Please try again, or call Chad at 201 282 1356.</p>
+
+      <button type="submit" class="btn btn-gold" id="submitBtn">Submit My Application</button>
+      <p class="form-fine">Your application goes straight to Chad by email. Nothing is posted publicly.</p>
+    </form>
+
+    <div class="result" id="applyThanks" role="status" aria-live="polite">
+      <h3>Thank you for applying.</h3>
+      <p style="margin:0;color:#c9c9c9">Your application has been sent to Chad. One business is picked each week and announced Friday at noon Eastern. If your business is picked, you will hear from Chad, so keep an eye on your email.</p>
     </div>
+
+    <p class="form-fine" style="margin-top:22px;text-align:center">Prefer to talk first? Call Chad at <a href="tel:+12012821356" style="color:#f5b301;font-weight:700">201 282 1356</a>.</p>
   </div>
 </section>
 
@@ -422,6 +472,45 @@
   }
   tick();
   setInterval(tick, 1000);
+
+  // Application form: send to Chad by email through FormSubmit, stay on this page
+  var form = document.getElementById('applyForm');
+  var thanks = document.getElementById('applyThanks');
+  var err = document.getElementById('formErr');
+  var submitBtn = document.getElementById('submitBtn');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.classList.remove('show');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    var data = {
+      _subject: 'New 52 Weeks. 52 Businesses. Application — ' + document.getElementById('fBusiness').value,
+      _template: 'table',
+      'Name': document.getElementById('fName').value,
+      'Business Name': document.getElementById('fBusiness').value,
+      'City': document.getElementById('fCity').value,
+      'State': document.getElementById('fState').value,
+      'Email': document.getElementById('fEmail').value,
+      'What the Business Does': document.getElementById('fDoes').value,
+      'Confirmations': '18 or older: yes · Runs a small business in the U.S.: yes · No website yet: yes'
+    };
+    fetch('https://formsubmit.co/ajax/chadp23@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('send failed');
+      return res.json();
+    }).then(function () {
+      form.style.display = 'none';
+      thanks.classList.add('show');
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit My Application';
+      err.classList.add('show');
+    });
+  });
 })();
 </script>
 </body>
